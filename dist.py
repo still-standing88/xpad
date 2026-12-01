@@ -119,7 +119,7 @@ def package_windows(c, version=build.APP_VERSION, source_dir=None, output_dir=No
     app_dist = source_dir or str(BIN_DIR / "app.dist")
     out_dir = output_dir or str(BIN_DIR / "installer")
 
-    from core.updates import windows_architecture
+    from core.updates import release_architecture
 
     os.makedirs(out_dir, exist_ok=True)
 
@@ -128,7 +128,7 @@ def package_windows(c, version=build.APP_VERSION, source_dir=None, output_dir=No
         f'powershell -ExecutionPolicy Bypass -File "{script}"'
         f' -SourceDir "{app_dist}"'
         f' -OutputDir "{out_dir}"'
-        f' -Version "{version}" -Architecture "{windows_architecture()}"'
+        f' -Version "{version}" -Architecture "{release_architecture()}"'
     )
     print(f"Building MSI installer for version {version}...")
     c.run(cmd, pty=False, in_stream=False)

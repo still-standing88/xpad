@@ -189,3 +189,4 @@ pyrightconfig.json
 **/*.pfx
 **/*.p12
 !/installer/windows/app.manifest
+/p-snap/

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="XPad" Language="1033" Version="$(var.ProductVersion)"
-           Manufacturer="XPad Team" UpgradeCode="6a2dc4cc-039e-4dee-8daa-8d69e7226919">
+  <Product Id="*" Name="$(var.ProductName)" Language="1033" Version="$(var.ProductVersion)"
+           Manufacturer="$(var.Publisher)" UpgradeCode="6a2dc4cc-039e-4dee-8daa-8d69e7226919">
 
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser"
-             Description="XPad - A lightweight text editor with syntax highlighting"
-             Comments="A lightweight, fast text editor." />
+             Description="$(var.Description)" />
 
     <MajorUpgrade DowngradeErrorMessage="A newer version of XPad is already installed." />
     <MediaTemplate EmbedCab="yes" />
@@ -13,7 +12,7 @@
     <!-- WixUI_InstallDir includes the License Agreement dialog automatically -->
     <UIRef Id="WixUI_InstallDir" />
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
-    <WixVariable Id="WixUILicenseRtf" Value="$(var.InstallerDir)\License.rtf" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseFile)" />
 
     <!-- Optional: uncomment to add branding bitmaps
     <WixVariable Id="WixUIBannerBmp" Value="installer\windows\banner.bmp" />
@@ -40,8 +39,9 @@
     <Icon Id="XPad.exe" SourceFile="$(var.SourceDir)\XPad.exe" />
     <Property Id="ARPPRODUCTICON" Value="XPad.exe" />
 
-    <Property Id="ARPHELPLINK"    Value="https://github.com/still-standing88/xpad" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/still-standing88/xpad" />
+    <Property Id="ARPHELPLINK"     Value="$(var.Website)/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="$(var.Website)" />
+    <Property Id="ARPCONTACT"      Value="$(var.Support)" />
     <Property Id="ARPNOREPAIR"    Value="1" />
   </Product>
 

@@ -7,7 +7,7 @@ from threading import Event, Thread
 
 import wx
 
-from core.updates import UpdateCancelled, UpdateClient
+from core.updates import PACKAGE_KINDS, UpdateCancelled, UpdateClient, release_platform
 from core.util.functions import is_frozen
 
 
@@ -35,8 +35,8 @@ class UpdateController:
     def check(self, automatic=False):
         if self._busy:
             return
-        if sys.platform != "win32":
-            self._message(_("XPad currently publishes updates for Windows."), wx.ICON_INFORMATION)
+        if release_platform() not in PACKAGE_KINDS:
+            self._message(_("XPad does not publish updates for this platform."), wx.ICON_INFORMATION)
             return
         self._operate(_("Checking GitHub Releases…"),
                       lambda cancel, progress: self._client.check(cancel=cancel), self._found, automatic)
@@ -102,9 +102,12 @@ class UpdateController:
             self._message(_("XPad is up to date."), wx.ICON_INFORMATION)
             return
         installed = is_msi_install() and "msi" in release.packages
-        kind = "msi" if installed or "zip" not in release.packages else "zip"
+        kind = "msi" if installed else next((name for name in ("zip", "dmg", "tar.gz")
+                                             if name in release.packages), "msi")
+        formats = {"msi": _("installer"), "zip": _("portable ZIP"),
+                   "dmg": _("disk image"), "tar.gz": _("Linux archive")}
         prompt = _("XPad {version} is available. Download the signed {package}?").format(
-            version=release.version, package=_("installer") if kind == "msi" else _("portable ZIP"))
+            version=release.version, package=formats[kind])
         if wx.MessageBox(prompt, _("XPad Updates"), wx.YES_NO | wx.ICON_QUESTION, self._parent) != wx.YES:
             return
         if installed:

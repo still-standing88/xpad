@@ -30,23 +30,26 @@ def version_tuple(value):
     return tuple(map(int, value.removeprefix("v").split(".")))
 
 
-def windows_architecture():
+PACKAGE_KINDS = {"windows": ("msi", "zip"), "macos": ("dmg",), "linux": ("tar.gz",)}
+
+
+def release_platform():
+    return {"win32": "windows", "darwin": "macos"}.get(sys.platform, sys.platform)
+
+
+def release_architecture():
     machine = platform.machine().lower()
-    if sys.maxsize <= 2**32:
+    if sys.maxsize <= 2**32 and sys.platform == "win32":
         return "x86"
-    if machine in {"arm64", "aarch64"}:
-        return "arm64"
-    if machine in {"amd64", "x86_64", "x64"}:
-        return "x64"
-    return machine
+    return {"amd64": "x64", "x86_64": "x64", "aarch64": "arm64"}.get(machine, machine)
 
 
-def manifest_name(arch):
-    return f"windows-{arch}-manifest.json"
+def manifest_name(arch, target="windows"):
+    return f"{target}-{arch}-manifest.json"
 
 
-def package_name(version, arch, kind):
-    return f"{APP_NAME}-{version}-windows-{arch}.{kind}"
+def package_name(version, arch, kind, target="windows"):
+    return f"{APP_NAME}-{version}-{target}-{arch}.{kind}"
 
 
 @dataclass(frozen=True)
@@ -98,13 +101,14 @@ class UpdateClient:
                     raise UpdateError(f"Release asset exceeds the size limit: {name}")
         return bytes(data)
 
-    def check(self, current=APP_VERSION, arch=None, cancel=None):
-        arch = arch or windows_architecture()
+    def check(self, current=APP_VERSION, arch=None, cancel=None, target=None):
+        arch = arch or release_architecture()
+        target = target or release_platform()
         self._check_cancel(cancel)
         with requests.get(f"{self._root}/releases/latest", headers=self._headers,
                           timeout=(8, 20)) as response:
             if response.status_code == 404:
-                raise UpdateError("No release is visible. A private repository requires XPAD_GITHUB_TOKEN.")
+                raise UpdateError("No published XPad release was found.")
             response.raise_for_status()
             metadata = response.json()
         self._check_cancel(cancel)
@@ -116,28 +120,28 @@ class UpdateClient:
             raise UpdateError("The GitHub release tag must be prefixed with v.")
         assets = {asset["name"]: asset["id"] for asset in metadata.get("assets", [])
                   if isinstance(asset.get("id"), int) and isinstance(asset.get("name"), str)}
-        name = manifest_name(arch)
+        name = manifest_name(arch, target)
         if name not in assets or f"{name}.sig" not in assets:
-            raise UpdateError(f"No signed update manifest is available for Windows {arch}.")
+            raise UpdateError(f"No signed update manifest is available for {target} {arch}.")
         manifest = self._small_asset(name, assets[name], version, 64 * 1024, cancel)
         signature = self._small_asset(f"{name}.sig", assets[f"{name}.sig"], version, 4096, cancel)
         try:
             verify_signed_data(manifest, signature, self._key)
         except InvalidSignature as error:
             raise UpdateError("The update manifest has an invalid signature.") from error
-        return self._read_manifest(manifest, version, arch, assets)
+        return self._read_manifest(manifest, version, arch, assets, target)
 
-    def _read_manifest(self, data, version, arch, assets):
+    def _read_manifest(self, data, version, arch, assets, target):
         manifest = json.loads(data)
-        expected = {"schema": 1, "version": version, "platform": "windows",
+        expected = {"schema": 1, "version": version, "platform": target,
                     "arch": arch, "repository": self._repo}
         if any(manifest.get(key) != value for key, value in expected.items()):
             raise UpdateError("The signed update does not match this release or platform.")
         packages = {}
         for kind, entry in manifest["packages"].items():
-            if kind not in {"msi", "zip"}:
+            if kind not in PACKAGE_KINDS.get(target, ()):
                 continue
-            name = package_name(version, arch, kind)
+            name = package_name(version, arch, kind, target)
             size, digest = entry["size"], entry["sha256"]
             if (entry["name"] != name or name not in assets or type(size) is not int
                     or size <= 0 or not re.fullmatch(r"[a-f0-9]{64}", digest)):

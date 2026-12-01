@@ -1,8 +1,9 @@
 param(
     [Parameter(Mandatory = $true)][string]$SourceDir,
     [Parameter(Mandatory = $true)][string]$OutputDir,
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = "1.0.0",
-    [ValidateSet("x86", "x64", "arm64")][string]$Architecture = "x64"
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
+    [ValidateSet("x86", "x64", "arm64")][string]$Architecture = "x64",
+    [string]$Python = "python"
 )
 
 $ErrorActionPreference = "Stop"
@@ -85,21 +86,33 @@ New-Item -ItemType Directory -Path $scratch | Out-Null
 $harvested = Join-Path $scratch "harvested.wxs"
 $filesObject = Join-Path $scratch "harvested.wixobj"
 $productObject = Join-Path $scratch "product.wixobj"
-$msi = Join-Path $target "XPad-$Version-windows-$Architecture.msi"
+$license = Join-Path $scratch "License.rtf"
 
 try {
+    $generator = Join-Path $PSScriptRoot "..\..\scripts\gen_license_rtf.py"
+    $metadataJson = & $Python $generator --output $license --metadata
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not generate the MSI license or metadata."
+    }
+    $metadata = $metadataJson | ConvertFrom-Json
+    if (-not $Version) {
+        $Version = $metadata.Version
+    }
+    $msi = Join-Path $target "$($metadata.Name)-$Version-windows-$Architecture.msi"
     Invoke-Wix "heat.exe" @("dir", $source, "-cg", "HarvestedFiles", "-ag", "-scom", "-sreg",
                            "-sfrag", "-srd", "-dr", "INSTALLFOLDER", "-var", "var.SourceDir",
                            "-out", $harvested)
     Set-PerUserComponents $harvested
     Invoke-Wix "candle.exe" @("-arch", $Architecture, "-dSourceDir=$source", "-out", $filesObject, $harvested)
     Invoke-Wix "candle.exe" @("-arch", $Architecture, "-dSourceDir=$source", "-dProductVersion=$Version",
-                            "-dInstallerDir=$PSScriptRoot", "-out", $productObject,
+                            "-dProductName=$($metadata.Name)", "-dPublisher=$($metadata.Publisher)",
+                            "-dDescription=$($metadata.Description)", "-dLicenseFile=$license",
+                            "-dWebsite=$($metadata.Website)", "-dSupport=$($metadata.Support)", "-out", $productObject,
                             (Join-Path $PSScriptRoot "product.wxs"))
     # ICE91 covers per-machine installs, while XPad is always per user.
     Invoke-Wix "light.exe" @("-ext", "WixUIExtension", "-sice:ICE91", "-out", $msi, $productObject, $filesObject)
 } finally {
-    foreach ($file in @($harvested, $filesObject, $productObject)) {
+    foreach ($file in @($harvested, $filesObject, $productObject, $license)) {
         Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
     }
     Remove-Item -LiteralPath $scratch -Force -ErrorAction SilentlyContinue

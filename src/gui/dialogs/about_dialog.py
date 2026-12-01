@@ -1,10 +1,14 @@
 import wx
-from app_info import APP_NAME, APP_VERSION, APP_AUTHOR, APP_DESCRIPTION, APP_LICENSE
+import wx.adv
+from app_info import (
+    APP_NAME, APP_VERSION, APP_AUTHOR, APP_DESCRIPTION, APP_LICENSE, APP_PUBLISHER,
+    APP_COPYRIGHT, APP_WEBSITE, APP_SUPPORT_EMAIL,
+)
 
 
 class AboutDialog(wx.Dialog):
     def __init__(self, parent):
-        super().__init__(parent, title=_("About {app}").format(app=APP_NAME), size=(400, 300))
+        super().__init__(parent, title=_("About {app}").format(app=APP_NAME))
         self._create_ui()
 
     def _create_ui(self):
@@ -34,10 +38,16 @@ class AboutDialog(wx.Dialog):
 
         license_text = wx.StaticText(self, label=_("License: {license}").format(license=APP_LICENSE))
         sizer.Add(license_text, 0, wx.ALIGN_CENTER | wx.TOP, 5)
+        publisher = wx.StaticText(self, label=_("Published by {publisher}").format(publisher=APP_PUBLISHER))
+        copyright_text = wx.StaticText(self, label=APP_COPYRIGHT)
+        website = wx.adv.HyperlinkCtrl(self, wx.ID_ANY, _("Project website"), APP_WEBSITE)
+        support = wx.adv.HyperlinkCtrl(self, wx.ID_ANY, APP_SUPPORT_EMAIL, f"mailto:{APP_SUPPORT_EMAIL}")
+        for control in (publisher, copyright_text, website, support):
+            sizer.Add(control, 0, wx.ALIGN_CENTER | wx.TOP, 5)
 
         sizer.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 15)
 
         ok_btn = wx.Button(self, wx.ID_OK)
         sizer.Add(ok_btn, 0, wx.ALIGN_CENTER | wx.BOTTOM, 15)
 
-        self.SetSizer(sizer)
+        self.SetSizerAndFit(sizer)

@@ -1,5 +1,7 @@
 # XPad
 
+[Download the latest release](https://github.com/still-standing88/xpad/releases/latest)
+
 XPad is a wxPython editor for plain text, Markdown, and source files. It has a basic text editor and a syntax editor based on Scintilla.
 
 ## Text editing
@@ -18,9 +20,9 @@ Open **Options → Manage Hotkeys**. Filter by command, category, or key. Select
 
 XPad saves the bindings to `~/.XPad/key_config.json`. Shortcut changes take effect immediately. A binding can be a function key or a single key with modifiers such as Ctrl and Alt. The manager flags conflicts and rejects Windows system shortcuts it cannot receive.
 
-## Running from source on Windows
+## Running from source
 
-Use 64-bit Python 3.12 and PowerShell.
+Use Python 3.12 and activate a virtual environment. On Windows, use PowerShell.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -30,17 +32,22 @@ python -m invoke translate-compile
 python src/app.py
 ```
 
-Run tests with `$env:PYTHONPATH = "src"` followed by `python -m unittest discover -s tests`.
+On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate`. On Ubuntu 24.04 x64, install `libgtk-3-0t64` and `libwebkit2gtk-4.1-0`, then add `--find-links https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-24.04/` to the pip command for the native wxGTK wheel.
 
-## Building and signing Windows releases
+Run the tests with `python -m unittest discover -s tests` after setting `PYTHONPATH` to `src`.
 
-Install the MSVC C++ build tools and WiX Toolset v3. Put `heat.exe`, `candle.exe`, and `light.exe` on PATH. Set the version in `src/app_info.py` before compiling.
+## Builds and releases
 
-```powershell
-python -m invoke compile
-python -m invoke release --key "C:\path\to\private_key.pem"
-```
+GitHub Actions builds and smoke-tests XPad on Windows x64, macOS Intel and Apple Silicon, and Ubuntu 24.04 x64. The release provides a Windows per-user MSI and portable ZIP, a macOS DMG for each architecture, and a Linux tar archive. Extract the Linux archive and run `app.dist/XPad` from its extracted directory.
 
-The output in `build/dist/release` contains the per-user MSI, the portable ZIP, the update manifest, and its detached RSA-PSS signature. The private key must match the public key embedded in XPad. Keep it outside version control. To Authenticode-sign the executable and MSI as well, install a code-signing certificate and Windows SignTool, then set `XPAD_SIGNTOOL_THUMBPRINT`. Set `XPAD_SIGNTOOL` to the tool path if it is outside PATH. `XPAD_SIGNTOOL_TIMESTAMP` overrides the default RFC 3161 timestamp server.
+Set `APP_VERSION` in `src/app_info.py` before tagging a new version. A matching `v<APP_VERSION>` tag triggers the full build and release. You can also run **Build and Release** manually to generate build artifacts. Select **Publish the app version from the default branch** to publish the tested build and create its tag when needed. The publish job needs the repository secret `XPAD_RELEASE_KEY`, which must match the public key bundled with XPad.
 
-Publish all four files on one stable GitHub Release tagged `v<APP_VERSION>`. XPad compares the latest release with the installed version and verifies the signature and package SHA-256 before it offers the MSI or saves the portable ZIP. Enable automatic checking under **Options → Settings → General**, or use **About → Check for Updates** at any time. For private GitHub Releases, set `XPAD_GITHUB_TOKEN` before launching XPad to a repository-scoped token with read access to Contents.
+For a native build, run `python -m invoke compile`. On Windows, the build needs MSVC C++ Build Tools, and MSI packaging needs WiX Toolset 3.14 on PATH. On Ubuntu, the build needs `build-essential` and `patchelf`. Run `python scripts/package_release.py package` to package the build or `python -m invoke release --key <private-key-path>` to also sign a native update manifest. Outputs go to `build/dist/release`.
+
+**About → Check for Updates** looks up the public release for your OS and architecture and verifies the manifest signature and package SHA-256. MSI installations can launch the verified installer. Other builds save the verified archive or disk image. Enable automatic checks under **Options → Settings → General**.
+
+The release workflow signs the update manifests with RSA-PSS. For Windows Authenticode, a local signer can set `XPAD_SIGNTOOL_THUMBPRINT` for a certificate in their Windows certificate store. The distributed macOS builds use Nuitka's ad-hoc signature and may require approval in macOS Privacy & Security before first launch.
+
+## License and support
+
+XPad is published by Joybytes and authored by Still Standing. The current distribution is licensed under GPL-3.0-or-later. The original XPad MIT notice is preserved in `LICENSES/MIT.txt`. The MSI license is generated from the repository licenses and the app metadata. Contact support@joybytes.dev or use the GitHub issue tracker.

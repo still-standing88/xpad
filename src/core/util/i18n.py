@@ -39,16 +39,16 @@ _active_language = "en"
 
 
 def get_lang_dir() -> Path:
-    """Directory containing <lang>/LC_MESSAGES/XPadDomain.mo catalogs.
-
-    Dev mode: <project root>/lang (this file lives at src/core/util/i18n.py,
-    so the project root is three levels up from src/).
-    Frozen (Nuitka standalone): tasks.py's `compile` task copies the project's
-    lang/ folder next to the built executable, so it's the exe's own directory.
-    """
+    """Find gettext catalogs in the source tree or packaged resource directory."""
     if is_frozen():
-        return Path(sys.argv[0]).resolve().parent / "lang"
+        executable_dir = Path(sys.argv[0]).resolve().parent
+        if sys.platform == "darwin":
+            resources = executable_dir.parent / "Resources" / "lang"
+            if resources.is_dir():
+                return resources
+        return executable_dir / "lang"
     return Path(__file__).resolve().parents[3] / "lang"
+
 
 
 def _detect_system_language() -> str:

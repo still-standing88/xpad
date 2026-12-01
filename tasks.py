@@ -44,25 +44,15 @@ def _detect_plat(override):
 
 
 def _app_dist_dir(plat):
-    if plat == "darwin":
-        return BIN_DIR / f"{build.APP_NAME}.app" / "Contents" / "MacOS"
+    if plat in {"darwin", "macos"}:
+        return BIN_DIR / "app.app"
     return BIN_DIR / "app.dist"
-
-
-def _copy_dir(src, dest):
-    if src.exists():
-        shutil.copytree(str(src), str(dest), dirs_exist_ok=True)
-        print(f"Copied {src} -> {dest}")
 
 
 def _run_python_script(c, script_name, *args):
     script = SCRIPTS_DIR / script_name
     cmd = " ".join([f'"{sys.executable}"', f'"{script}"', *[f'"{arg}"' for arg in args]])
     c.run(cmd, pty=False, in_stream=False)
-
-
-def _sync_translation_files(app_dist_dir):
-    _copy_dir(ROOT_DIR / "lang", app_dist_dir / "lang")
 
 
 @task
@@ -87,9 +77,6 @@ def translate_creat(c, language):
 def compile(c, target_platform=None, app_name=build.APP_NAME, version=build.APP_VERSION, compiler=None, debug_build=False):
     plat = _detect_plat(target_platform)
 
-    build.compile_assets(c)
-    translate_compile(c)
-
     public_key_py = SRC_DIR / "public_key.py"
     if not public_key_py.exists():
         dist.generate_public_key(c, key_path=str(ROOT_DIR / "public_key.pem"), destination=str(SRC_DIR))
@@ -100,29 +87,14 @@ def compile(c, target_platform=None, app_name=build.APP_NAME, version=build.APP_
     if not app_dist_dir.exists():
         raise FileNotFoundError(f"App distribution not found: {app_dist_dir}")
 
-    for stale in app_dist_dir.glob("*.crc32"):
-        stale.unlink()
-    for stale in app_dist_dir.glob("*.sha256"):
-        stale.unlink()
-    for stale in app_dist_dir.glob("*.sha512"):
-        stale.unlink()
-    for stale in app_dist_dir.glob("*.sig"):
-        stale.unlink()
-    for stale in app_dist_dir.glob("*-manifest.json"):
-        stale.unlink()
-        print(f"Removed stale manifest: {stale.name}")
-
-    _sync_translation_files(app_dist_dir)
-
-
 @task
 def release(c, version=build.APP_VERSION, target_platform=None, app_name=build.APP_NAME, key=None):
-    """Package and sign a compiled Windows release."""
+    """Package and sign a compiled native release."""
     from scripts.package_release import package_release
 
     plat = _detect_plat(target_platform)
-    if plat != "windows" or app_name != build.APP_NAME:
-        raise ValueError("The signed release pipeline targets XPad on Windows.")
+    if plat != _detect_plat(None) or app_name != build.APP_NAME:
+        raise ValueError("Package the native XPad build on this host.")
     private_key = key or os.environ.get("XPAD_RELEASE_KEY")
     if not private_key:
         raise ValueError("Pass --key or set XPAD_RELEASE_KEY for the release signing key.")
@@ -133,8 +105,6 @@ def release(c, version=build.APP_VERSION, target_platform=None, app_name=build.A
 def bundle(c, target_platform=None, app_name=build.APP_NAME, version=build.APP_VERSION):
     plat = _detect_plat(target_platform)
     app_dist_dir = _app_dist_dir(plat)
-
-    _sync_translation_files(app_dist_dir)
 
     archive_name = BIN_DIR / f"{app_name}-{version}-{plat}"
     shutil.make_archive(str(archive_name), "zip", root_dir=str(app_dist_dir), base_dir=".")

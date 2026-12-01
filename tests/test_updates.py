@@ -80,8 +80,8 @@ class UpdatesTests(unittest.TestCase):
 
     def test_verified_download_and_version_comparison(self):
         with patch("core.updates.requests.get", side_effect=self.response):
-            self.assertIsNone(self.client.check(current="1.2.11", arch="x64"))
-            release = self.client.check(current="1.2.9", arch="x64")
+            self.assertIsNone(self.client.check(current="1.2.11", arch="x64", target="windows"))
+            release = self.client.check(current="1.2.9", arch="x64", target="windows")
             artifact = self.client.download(release, "zip", self.root / "downloads")
         self.assertEqual(artifact.read_bytes(), self.payload)
 
@@ -89,12 +89,12 @@ class UpdatesTests(unittest.TestCase):
         self.urls[manifest_name("x64")] += b" "
         with patch("core.updates.requests.get", side_effect=self.response):
             with self.assertRaisesRegex(UpdateError, "invalid signature"):
-                self.client.check(current="1.2.9", arch="x64")
+                self.client.check(current="1.2.9", arch="x64", target="windows")
 
     def test_tampered_and_cancelled_packages_leave_no_partial_file(self):
         directory = self.root / "downloads"
         with patch("core.updates.requests.get", side_effect=self.response):
-            release = self.client.check(current="1.2.9", arch="x64")
+            release = self.client.check(current="1.2.9", arch="x64", target="windows")
             self.urls[self.zip_name] = b"X" + self.payload[1:]
             with self.assertRaisesRegex(UpdateError, "SHA-256"):
                 self.client.download(release, "zip", directory)
