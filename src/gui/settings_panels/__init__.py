@@ -1,0 +1,2 @@
+from gui.settings_panels.general_panel import GeneralSettingsPanel
+from gui.settings_panels.editor_features import EditorFeaturesPanel

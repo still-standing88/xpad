@@ -1,0 +1,1 @@
+from core.spell_checker.abstract_spell_checker import AbstractSpellChecker

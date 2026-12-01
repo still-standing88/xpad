@@ -1,0 +1,680 @@
+# XPad translation template.
+# A lightweight text editor with syntax highlighting
+# Copyright (c) 2026 XPad Team
+# License: MIT
+# Website: https://example.com/xpad
+# Publisher: XPad Team
+# Author: XPad Team
+# Support: support@example.com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: XPad 1.0.0\n"
+"Report-Msgid-Bugs-To: support@example.com\n"
+"POT-Creation-Date: 2026-08-09 18:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: XPad Team <support@example.com>\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&About"
+msgstr "&Acerca de"
+
+msgid "&Close"
+msgstr "&Cerrar"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
+msgid "&Edit"
+msgstr "&Editar"
+
+msgid "&File"
+msgstr "&Archivo"
+
+msgid "&Find"
+msgstr "&Buscar"
+
+msgid "&Find..."
+msgstr "&Buscar..."
+
+msgid "&Go to Line..."
+msgstr "&Ir a la línea..."
+
+msgid "&Hide to Tray"
+msgstr "&Ocultar en la bandeja"
+
+msgid "&Manage Hotkeys"
+msgstr "&Gestionar accesos directos"
+
+msgid "&Minimal UI"
+msgstr "Interfaz &mínima"
+
+msgid "&New"
+msgstr "&Nuevo"
+
+msgid "&Open..."
+msgstr "&Abrir..."
+
+msgid "&Options"
+msgstr "&Opciones"
+
+msgid "&Paste"
+msgstr "&Pegar"
+
+msgid "&Preview Pane"
+msgstr "Panel de &vista previa"
+
+msgid "&Redo"
+msgstr "&Rehacer"
+
+msgid "&Reload Session"
+msgstr "&Recargar sesión"
+
+msgid "&Reopen Closed Tab"
+msgstr "Reabrir &pestaña cerrada"
+
+msgid "&Save"
+msgstr "&Guardar"
+
+msgid "&Settings"
+msgstr "&Configuración"
+
+msgid "&Statusbar"
+msgstr "Barra de &estado"
+
+msgid "&Undo"
+msgstr "&Deshacer"
+
+msgid "&View"
+msgstr "&Ver"
+
+msgid "&Zoom"
+msgstr "&Zoom"
+
+#, python-brace-format
+msgid ""
+"'{name}' appears to have been deleted or moved from disk. Your content is "
+"still open here; saving will recreate the file at its original location."
+msgstr ""
+"'{name}' parece haberse eliminado o movido del disco. El contenido sigue "
+"abierto aquí; al guardar se recreará el archivo en su ubicación original."
+
+#, python-brace-format
+msgid "About {app}"
+msgstr "Acerca de {app}"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "All files"
+msgstr "Todos los archivos"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Auto show preview"
+msgstr "Mostrar vista previa automáticamente"
+
+msgid "Auto&complete Profiles"
+msgstr "Perfiles de auto&completado"
+
+msgid "Auto-close brackets"
+msgstr "Cerrar corchetes automáticamente"
+
+msgid "Auto-detect encoding"
+msgstr "Detectar codificación automáticamente"
+
+msgid "Auto-detect file type for preview"
+msgstr "Detectar automáticamente el tipo de archivo para la vista previa"
+
+msgid "Auto-indent on Enter"
+msgstr "Sangrado automático al pulsar Intro"
+
+msgid "Auto-save interval (sec)"
+msgstr "Intervalo de autoguardado (seg)"
+
+msgid "Auto-save mode"
+msgstr "Modo de autoguardado"
+
+msgid "Autocomplete Profiles"
+msgstr "Perfiles de autocompletado"
+
+msgid "Autocomplete profiles"
+msgstr "Perfiles de autocompletado"
+
+msgid "Autocomplete threshold (chars)"
+msgstr "Umbral de autocompletado (caracteres)"
+
+msgid "Automatically restore unsaved changes on launch (no prompt)"
+msgstr ""
+"Restaurar automáticamente los cambios sin guardar al iniciar (sin preguntar)"
+
+msgid "Backup directory"
+msgstr "Directorio de copias de seguridad"
+
+msgid "Brace highlighting"
+msgstr "Resaltado de llaves"
+
+#, python-brace-format
+msgid "By {author}"
+msgstr "Por {author}"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Capture Shortcut"
+msgstr "Capturar atajo"
+
+msgid "Capture..."
+msgstr "Capturar..."
+
+msgid "Captured shortcut"
+msgstr "Atajo capturado"
+
+#, python-brace-format
+msgid ""
+"Captured: {shortcut}\n"
+"Release the key to accept."
+msgstr ""
+"Capturado: {shortcut}\n"
+"Suelte la tecla para aceptar."
+
+msgid "Case sensitive"
+msgstr "Distinguir mayúsculas y minúsculas"
+
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close &All"
+msgstr "Cerrar &todos"
+
+msgid "Confirm Delete"
+msgstr "Confirmar eliminación"
+
+msgid "Confirm Reset"
+msgstr "Confirmar restablecimiento"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Cu&t"
+msgstr "Cor&tar"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Date/time format"
+msgstr "Formato de fecha/hora"
+
+msgid "Default case-sensitive search"
+msgstr "Búsqueda con distinción de mayúsculas por defecto"
+
+msgid "Default editor type"
+msgstr "Tipo de editor predeterminado"
+
+msgid "Default encoding"
+msgstr "Codificación predeterminada"
+
+msgid "Default regex search"
+msgstr "Búsqueda con expresiones regulares por defecto"
+
+msgid "Default whole word search"
+msgstr "Búsqueda de palabra completa por defecto"
+
+msgid "Default window height"
+msgstr "Altura de ventana predeterminada"
+
+msgid "Default window width"
+msgstr "Anchura de ventana predeterminada"
+
+msgid "Default wrap-around search"
+msgstr "Búsqueda circular por defecto"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+#, python-brace-format
+msgid "Delete profile '{name}'?"
+msgstr "¿Eliminar el perfil '{name}'?"
+
+msgid "Detect external file changes"
+msgstr "Detectar cambios externos en el archivo"
+
+msgid "Discard All"
+msgstr "Descartar todo"
+
+msgid "Discard Selected"
+msgstr "Descartar seleccionados"
+
+msgid "E&xit"
+msgstr "&Salir"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit Shortcut"
+msgstr "Editar atajo"
+
+msgid "Editor"
+msgstr "Editor"
+
+msgid "Enable autocomplete"
+msgstr "Activar autocompletado"
+
+msgid "Enable backups"
+msgstr "Activar copias de seguridad"
+
+msgid "Enable call tips"
+msgstr "Activar sugerencias de función"
+
+msgid "Enable code folding"
+msgstr "Activar plegado de código"
+
+msgid "Exit"
+msgstr "Salir"
+
+msgid "File"
+msgstr "Archivo"
+
+#, python-brace-format
+msgid "File '{name}' has been modified externally. Reload?"
+msgstr "El archivo '{name}' se ha modificado externamente. ¿Recargarlo?"
+
+msgid "File Changed"
+msgstr "Archivo modificado"
+
+msgid "File Deleted"
+msgstr "Archivo eliminado"
+
+msgid "File extensions (comma-separated):"
+msgstr "Extensiones de archivo (separadas por comas):"
+
+msgid "File extensions, comma-separated"
+msgstr "Extensiones de archivo, separadas por comas"
+
+#, python-brace-format
+msgid "File is very large ({size:.1f} MB). Opening may be slow."
+msgstr ""
+"El archivo es muy grande ({size:.1f} MB). Es posible que la apertura sea "
+"lenta."
+
+msgid "Find"
+msgstr "Buscar"
+
+msgid "Find &Next"
+msgstr "Buscar &siguiente"
+
+msgid "Find &Previous"
+msgstr "Buscar &anterior"
+
+msgid "Find Next"
+msgstr "Buscar siguiente"
+
+msgid "Find Previous"
+msgstr "Buscar anterior"
+
+msgid "Find and &Replace..."
+msgstr "Buscar y reempla&zar..."
+
+msgid "Find and Replace"
+msgstr "Buscar y reemplazar"
+
+msgid "Find:"
+msgstr "Buscar:"
+
+msgid "Fold marker style"
+msgstr "Estilo de marcador de plegado"
+
+msgid "Font family"
+msgstr "Familia de fuente"
+
+msgid "Font size"
+msgstr "Tamaño de fuente"
+
+msgid "General"
+msgstr "General"
+
+msgid "Go To"
+msgstr "Ir a"
+
+msgid "Go to &Preview/Editor"
+msgstr "&Ir a vista previa/editor"
+
+msgid "Go to Line"
+msgstr "Ir a la línea"
+
+msgid "Hide to tray on close"
+msgstr "Ocultar en la bandeja al cerrar"
+
+msgid "Highlight current line"
+msgstr "Resaltar línea actual"
+
+msgid "Insert &Time/Date"
+msgstr "Insertar &fecha/hora"
+
+msgid "Invalid Input"
+msgstr "Entrada no válida"
+
+msgid "Keyboard Shortcuts"
+msgstr "Atajos de teclado"
+
+msgid "Keyboard shortcut categories and actions"
+msgstr "Categorías y acciones de atajos de teclado"
+
+msgid "Keywords (comma-separated):"
+msgstr "Palabras clave (separadas por comas):"
+
+msgid "Keywords, comma-separated"
+msgstr "Palabras clave, separadas por comas"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Large File"
+msgstr "Archivo grande"
+
+msgid "Lazy load threshold (bytes)"
+msgstr "Umbral de carga diferida (bytes)"
+
+#, python-brace-format
+msgid "License: {license}"
+msgstr "Licencia: {license}"
+
+#, python-brace-format
+msgid "Line number (1-{count}):"
+msgstr "Número de línea (1-{count}):"
+
+#, python-brace-format
+msgid "Line number, 1 to {count}"
+msgstr "Número de línea, de 1 a {count}"
+
+#, python-brace-format
+msgid "Lines: {count}"
+msgstr "Líneas: {count}"
+
+#, python-brace-format
+msgid "Ln {line}, Col {col}"
+msgstr "Ln {line}, Col {col}"
+
+msgid "Long line column"
+msgstr "Columna de línea larga"
+
+msgid "Long line indicator"
+msgstr "Indicador de línea larga"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Minimal UI (distraction-free)"
+msgstr "Interfaz mínima (sin distracciones)"
+
+msgid "Name:"
+msgstr "Nombre:"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "New File"
+msgstr "Nuevo archivo"
+
+msgid "No"
+msgstr "No"
+
+#, python-brace-format
+msgid "No settings for category: {category}"
+msgstr "No hay ajustes para la categoría: {category}"
+
+msgid "No to All"
+msgstr "No a todo"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open File"
+msgstr "Abrir archivo"
+
+msgid "Open documents"
+msgstr "Documentos abiertos"
+
+msgid "Open previous files on launch"
+msgstr "Abrir archivos anteriores al iniciar"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Please enter a valid line number"
+msgstr "Introduzca un número de línea válido"
+
+msgid "Press the desired key combination, then release it..."
+msgstr "Pulse la combinación de teclas deseada y luego suéltela..."
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Preview is unavailable: WebView2 could not be initialized."
+msgstr "La vista previa no está disponible: no se pudo inicializar WebView2."
+
+msgid "Preview position"
+msgstr "Posición de la vista previa"
+
+msgid "Preview unavailable"
+msgstr "Vista previa no disponible"
+
+msgid "Preview width ratio"
+msgstr "Proporción de ancho de la vista previa"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Profile name"
+msgstr "Nombre del perfil"
+
+msgid "Profiles:"
+msgstr "Perfiles:"
+
+msgid "Recover Unsaved Changes"
+msgstr "Recuperar cambios sin guardar"
+
+msgid "Recoverable documents"
+msgstr "Documentos recuperables"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Regex"
+msgstr "Expresión regular"
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Replace All"
+msgstr "Reemplazar todo"
+
+msgid "Replace:"
+msgstr "Reemplazar:"
+
+#, python-brace-format
+msgid "Replaced {count} occurrences"
+msgstr "Se reemplazaron {count} apariciones"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Reset all settings to defaults?"
+msgstr "¿Restablecer todos los ajustes a los valores predeterminados?"
+
+msgid "Reset all shortcuts to defaults?"
+msgstr "¿Restablecer todos los atajos a los valores predeterminados?"
+
+msgid "Restart Required"
+msgstr "Reinicio necesario"
+
+msgid "Restore Selected"
+msgstr "Restaurar seleccionados"
+
+msgid "Restore last session on startup"
+msgstr "Restaurar la última sesión al iniciar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save &As..."
+msgstr "Guardar &como..."
+
+msgid "Save A&ll"
+msgstr "Guardar to&dos"
+
+msgid "Save File"
+msgstr "Guardar archivo"
+
+#, python-brace-format
+msgid "Save changes to {name}?"
+msgstr "¿Guardar los cambios en {name}?"
+
+msgid "Search"
+msgstr "Buscar"
+
+#, python-brace-format
+msgid "Sel: {chars} chars, {lines} lines"
+msgstr "Sel.: {chars} caract., {lines} líneas"
+
+msgid "Select &All"
+msgstr "Se&leccionar todo"
+
+msgid "Set"
+msgstr "Establecer"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Settings categories"
+msgstr "Categorías de configuración"
+
+msgid "Shortcut"
+msgstr "Atajo"
+
+msgid "Shortcut:"
+msgstr "Atajo:"
+
+msgid "Shortcuts"
+msgstr "Atajos"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Show indentation guides"
+msgstr "Mostrar guías de sangría"
+
+msgid "Show line numbers"
+msgstr "Mostrar números de línea"
+
+msgid "Show status bar"
+msgstr "Mostrar barra de estado"
+
+msgid "Show whitespace"
+msgstr "Mostrar espacios en blanco"
+
+msgid "Snapshot interval (sec)"
+msgstr "Intervalo de instantáneas (seg)"
+
+msgid "Snippets, one per line as trigger equals expansion"
+msgstr "Fragmentos, uno por línea, en formato disparador igual a expansión"
+
+msgid "Snippets, one per line as trigger=expansion:"
+msgstr "Fragmentos, uno por línea, en formato disparador=expansión:"
+
+msgid ""
+"Some changed settings only take effect after restarting XPad (language, auto-save timing, session restore, and crash recovery).\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Algunos ajustes modificados solo tendrán efecto después de reiniciar XPad (idioma, tiempo de autoguardado, restauración de sesión y recuperación tras fallos).\n"
+"\n"
+"¿Reiniciar ahora?"
+
+msgid "Start maximized"
+msgstr "Iniciar maximizado"
+
+msgid "Syntax Editor"
+msgstr "Editor de sintaxis"
+
+msgid "Tab width"
+msgstr "Ancho de tabulación"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Text editor"
+msgstr "Editor de texto"
+
+msgid "The following unsaved documents can be recovered:"
+msgstr "Los siguientes documentos sin guardar se pueden recuperar:"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This setting only takes effect after restarting XPad."
+msgstr "Este ajuste solo tendrá efecto después de reiniciar XPad."
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Unsaved Changes"
+msgstr "Cambios sin guardar"
+
+msgid "Untitled"
+msgstr "Sin título"
+
+msgid "Use tabs instead of spaces"
+msgstr "Usar tabulaciones en lugar de espacios"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Versión {version}"
+
+msgid "Whole word"
+msgstr "Palabra completa"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Word &Wrap"
+msgstr "&Ajuste de línea"
+
+msgid "Word wrap"
+msgstr "Ajuste de línea"
+
+msgid "Wrap around"
+msgstr "Búsqueda circular"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "Yes to All"
+msgstr "Sí a todo"
+
+msgid "Zoom &Default"
+msgstr "Zoom &predeterminado"
+
+msgid "Zoom &In"
+msgstr "&Acercar"
+
+msgid "Zoom &Out"
+msgstr "Ale&jar"
+
+msgid "Zoom level"
+msgstr "Nivel de zoom"
+
+#, python-brace-format
+msgid "{label} (requires restart)"
+msgstr "{label} (requiere reiniciar)"

@@ -1,0 +1,677 @@
+# XPad translation template.
+# A lightweight text editor with syntax highlighting
+# Copyright (c) 2026 XPad Team
+# License: MIT
+# Website: https://example.com/xpad
+# Publisher: XPad Team
+# Author: XPad Team
+# Support: support@example.com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: XPad 1.0.0\n"
+"Report-Msgid-Bugs-To: support@example.com\n"
+"POT-Creation-Date: 2026-08-09 18:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: XPad Team <support@example.com>\n"
+"Language-Team: ar\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&About"
+msgstr "&حول"
+
+msgid "&Close"
+msgstr "إ&غلاق"
+
+msgid "&Copy"
+msgstr "&نسخ"
+
+msgid "&Edit"
+msgstr "ت&حرير"
+
+msgid "&File"
+msgstr "&ملف"
+
+msgid "&Find"
+msgstr "&بحث"
+
+msgid "&Find..."
+msgstr "&بحث..."
+
+msgid "&Go to Line..."
+msgstr "الانتقال إلى &سطر..."
+
+msgid "&Hide to Tray"
+msgstr "إخفاء في &شريط المهام"
+
+msgid "&Manage Hotkeys"
+msgstr "إدارة ا&ختصارات المفاتيح"
+
+msgid "&Minimal UI"
+msgstr "واجهة م&بسطة"
+
+msgid "&New"
+msgstr "&جديد"
+
+msgid "&Open..."
+msgstr "&فتح..."
+
+msgid "&Options"
+msgstr "&خيارات"
+
+msgid "&Paste"
+msgstr "&لصق"
+
+msgid "&Preview Pane"
+msgstr "لوحة ال&معاينة"
+
+msgid "&Redo"
+msgstr "إ&عادة"
+
+msgid "&Reload Session"
+msgstr "إعادة تحميل الجل&سة"
+
+msgid "&Reopen Closed Tab"
+msgstr "إعادة فتح التبويب المغل&ق"
+
+msgid "&Save"
+msgstr "&حفظ"
+
+msgid "&Settings"
+msgstr "الإعدا&دات"
+
+msgid "&Statusbar"
+msgstr "&شريط الحالة"
+
+msgid "&Undo"
+msgstr "&تراجع"
+
+msgid "&View"
+msgstr "&عرض"
+
+msgid "&Zoom"
+msgstr "&تكبير"
+
+#, python-brace-format
+msgid ""
+"'{name}' appears to have been deleted or moved from disk. Your content is "
+"still open here; saving will recreate the file at its original location."
+msgstr ""
+"يبدو أن '{name}' قد حُذف أو نُقل من القرص. المحتوى لا يزال مفتوحًا هنا؛ "
+"سيؤدي الحفظ إلى إعادة إنشاء الملف في موقعه الأصلي."
+
+#, python-brace-format
+msgid "About {app}"
+msgstr "حول {app}"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "All files"
+msgstr "كل الملفات"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Auto show preview"
+msgstr "إظهار المعاينة تلقائيًا"
+
+msgid "Auto&complete Profiles"
+msgstr "ملفات الإ&كمال التلقائي"
+
+msgid "Auto-close brackets"
+msgstr "إغلاق الأقواس تلقائيًا"
+
+msgid "Auto-detect encoding"
+msgstr "اكتشاف الترميز تلقائيًا"
+
+msgid "Auto-detect file type for preview"
+msgstr "اكتشاف نوع الملف تلقائيًا للمعاينة"
+
+msgid "Auto-indent on Enter"
+msgstr "المسافة البادئة التلقائية عند الضغط على Enter"
+
+msgid "Auto-save interval (sec)"
+msgstr "فاصل الحفظ التلقائي (ثانية)"
+
+msgid "Auto-save mode"
+msgstr "وضع الحفظ التلقائي"
+
+msgid "Autocomplete Profiles"
+msgstr "ملفات الإكمال التلقائي"
+
+msgid "Autocomplete profiles"
+msgstr "ملفات الإكمال التلقائي"
+
+msgid "Autocomplete threshold (chars)"
+msgstr "حد الإكمال التلقائي (أحرف)"
+
+msgid "Automatically restore unsaved changes on launch (no prompt)"
+msgstr "استعادة التغييرات غير المحفوظة تلقائيًا عند بدء التشغيل (بدون سؤال)"
+
+msgid "Backup directory"
+msgstr "مجلد النسخ الاحتياطي"
+
+msgid "Brace highlighting"
+msgstr "تمييز الأقواس"
+
+#, python-brace-format
+msgid "By {author}"
+msgstr "بواسطة {author}"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Capture Shortcut"
+msgstr "التقاط اختصار"
+
+msgid "Capture..."
+msgstr "التقاط..."
+
+msgid "Captured shortcut"
+msgstr "الاختصار الملتقط"
+
+#, python-brace-format
+msgid ""
+"Captured: {shortcut}\n"
+"Release the key to accept."
+msgstr ""
+"تم الالتقاط: {shortcut}\n"
+"حرّر المفتاح للقبول."
+
+msgid "Case sensitive"
+msgstr "حساس لحالة الأحرف"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close &All"
+msgstr "إغلاق ال&كل"
+
+msgid "Confirm Delete"
+msgstr "تأكيد الحذف"
+
+msgid "Confirm Reset"
+msgstr "تأكيد إعادة التعيين"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Cu&t"
+msgstr "&قص"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Date/time format"
+msgstr "تنسيق التاريخ/الوقت"
+
+msgid "Default case-sensitive search"
+msgstr "البحث الحساس لحالة الأحرف افتراضيًا"
+
+msgid "Default editor type"
+msgstr "نوع المحرر الافتراضي"
+
+msgid "Default encoding"
+msgstr "الترميز الافتراضي"
+
+msgid "Default regex search"
+msgstr "البحث بالتعبيرات النمطية افتراضيًا"
+
+msgid "Default whole word search"
+msgstr "البحث عن الكلمة الكاملة افتراضيًا"
+
+msgid "Default window height"
+msgstr "ارتفاع النافذة الافتراضي"
+
+msgid "Default window width"
+msgstr "عرض النافذة الافتراضي"
+
+msgid "Default wrap-around search"
+msgstr "البحث الدائري افتراضيًا"
+
+msgid "Delete"
+msgstr "حذف"
+
+#, python-brace-format
+msgid "Delete profile '{name}'?"
+msgstr "هل تريد حذف الملف الشخصي '{name}'؟"
+
+msgid "Detect external file changes"
+msgstr "اكتشاف التغييرات الخارجية للملف"
+
+msgid "Discard All"
+msgstr "تجاهل الكل"
+
+msgid "Discard Selected"
+msgstr "تجاهل المحدد"
+
+msgid "E&xit"
+msgstr "&خروج"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "Edit Shortcut"
+msgstr "تعديل الاختصار"
+
+msgid "Editor"
+msgstr "المحرر"
+
+msgid "Enable autocomplete"
+msgstr "تفعيل الإكمال التلقائي"
+
+msgid "Enable backups"
+msgstr "تفعيل النسخ الاحتياطي"
+
+msgid "Enable call tips"
+msgstr "تفعيل تلميحات الدوال"
+
+msgid "Enable code folding"
+msgstr "تفعيل طي الكود"
+
+msgid "Exit"
+msgstr "خروج"
+
+msgid "File"
+msgstr "ملف"
+
+#, python-brace-format
+msgid "File '{name}' has been modified externally. Reload?"
+msgstr "تم تعديل الملف '{name}' خارجيًا. هل تريد إعادة تحميله؟"
+
+msgid "File Changed"
+msgstr "تم تغيير الملف"
+
+msgid "File Deleted"
+msgstr "تم حذف الملف"
+
+msgid "File extensions (comma-separated):"
+msgstr "امتدادات الملفات (مفصولة بفواصل):"
+
+msgid "File extensions, comma-separated"
+msgstr "امتدادات الملفات، مفصولة بفواصل"
+
+#, python-brace-format
+msgid "File is very large ({size:.1f} MB). Opening may be slow."
+msgstr "الملف كبير جدًا ({size:.1f} ميغابايت). قد يكون الفتح بطيئًا."
+
+msgid "Find"
+msgstr "بحث"
+
+msgid "Find &Next"
+msgstr "بحث عن ال&تالي"
+
+msgid "Find &Previous"
+msgstr "بحث عن ال&سابق"
+
+msgid "Find Next"
+msgstr "بحث عن التالي"
+
+msgid "Find Previous"
+msgstr "بحث عن السابق"
+
+msgid "Find and &Replace..."
+msgstr "بحث و&استبدال..."
+
+msgid "Find and Replace"
+msgstr "بحث واستبدال"
+
+msgid "Find:"
+msgstr "بحث:"
+
+msgid "Fold marker style"
+msgstr "نمط علامة الطي"
+
+msgid "Font family"
+msgstr "عائلة الخط"
+
+msgid "Font size"
+msgstr "حجم الخط"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Go To"
+msgstr "الانتقال إلى"
+
+msgid "Go to &Preview/Editor"
+msgstr "الانتقال إلى ال&معاينة/المحرر"
+
+msgid "Go to Line"
+msgstr "الانتقال إلى سطر"
+
+msgid "Hide to tray on close"
+msgstr "الإخفاء في شريط المهام عند الإغلاق"
+
+msgid "Highlight current line"
+msgstr "تمييز السطر الحالي"
+
+msgid "Insert &Time/Date"
+msgstr "إدراج ال&وقت/التاريخ"
+
+msgid "Invalid Input"
+msgstr "إدخال غير صالح"
+
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "Keyboard shortcut categories and actions"
+msgstr "فئات وإجراءات اختصارات لوحة المفاتيح"
+
+msgid "Keywords (comma-separated):"
+msgstr "الكلمات المفتاحية (مفصولة بفواصل):"
+
+msgid "Keywords, comma-separated"
+msgstr "الكلمات المفتاحية، مفصولة بفواصل"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Large File"
+msgstr "ملف كبير"
+
+msgid "Lazy load threshold (bytes)"
+msgstr "حد التحميل الكسول (بايت)"
+
+#, python-brace-format
+msgid "License: {license}"
+msgstr "الترخيص: {license}"
+
+#, python-brace-format
+msgid "Line number (1-{count}):"
+msgstr "رقم السطر (1-{count}):"
+
+#, python-brace-format
+msgid "Line number, 1 to {count}"
+msgstr "رقم السطر، من 1 إلى {count}"
+
+#, python-brace-format
+msgid "Lines: {count}"
+msgstr "الأسطر: {count}"
+
+#, python-brace-format
+msgid "Ln {line}, Col {col}"
+msgstr "سطر {line}، عمود {col}"
+
+msgid "Long line column"
+msgstr "عمود السطر الطويل"
+
+msgid "Long line indicator"
+msgstr "مؤشر السطر الطويل"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Minimal UI (distraction-free)"
+msgstr "واجهة مبسطة (بدون تشتيت)"
+
+msgid "Name:"
+msgstr "الاسم:"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "New File"
+msgstr "ملف جديد"
+
+msgid "No"
+msgstr "لا"
+
+#, python-brace-format
+msgid "No settings for category: {category}"
+msgstr "لا توجد إعدادات للفئة: {category}"
+
+msgid "No to All"
+msgstr "لا للكل"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Open File"
+msgstr "فتح ملف"
+
+msgid "Open documents"
+msgstr "المستندات المفتوحة"
+
+msgid "Open previous files on launch"
+msgstr "فتح الملفات السابقة عند بدء التشغيل"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Please enter a valid line number"
+msgstr "يرجى إدخال رقم سطر صالح"
+
+msgid "Press the desired key combination, then release it..."
+msgstr "اضغط على مجموعة المفاتيح المطلوبة، ثم حرّرها..."
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Preview is unavailable: WebView2 could not be initialized."
+msgstr "المعاينة غير متوفرة: تعذّر تهيئة WebView2."
+
+msgid "Preview position"
+msgstr "موضع المعاينة"
+
+msgid "Preview unavailable"
+msgstr "المعاينة غير متوفرة"
+
+msgid "Preview width ratio"
+msgstr "نسبة عرض المعاينة"
+
+msgid "Profile"
+msgstr "ملف شخصي"
+
+msgid "Profile name"
+msgstr "اسم الملف الشخصي"
+
+msgid "Profiles:"
+msgstr "الملفات الشخصية:"
+
+msgid "Recover Unsaved Changes"
+msgstr "استعادة التغييرات غير المحفوظة"
+
+msgid "Recoverable documents"
+msgstr "المستندات القابلة للاستعادة"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgid "Regex"
+msgstr "تعبير نمطي"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Replace All"
+msgstr "استبدال الكل"
+
+msgid "Replace:"
+msgstr "استبدال:"
+
+#, python-brace-format
+msgid "Replaced {count} occurrences"
+msgstr "تم استبدال {count} تكرارًا"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset all settings to defaults?"
+msgstr "هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟"
+
+msgid "Reset all shortcuts to defaults?"
+msgstr "هل تريد إعادة تعيين جميع الاختصارات إلى الوضع الافتراضي؟"
+
+msgid "Restart Required"
+msgstr "يلزم إعادة التشغيل"
+
+msgid "Restore Selected"
+msgstr "استعادة المحدد"
+
+msgid "Restore last session on startup"
+msgstr "استعادة الجلسة الأخيرة عند بدء التشغيل"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save &As..."
+msgstr "حفظ &باسم..."
+
+msgid "Save A&ll"
+msgstr "حفظ جميع الملفا&ت"
+
+msgid "Save File"
+msgstr "حفظ الملف"
+
+#, python-brace-format
+msgid "Save changes to {name}?"
+msgstr "هل تريد حفظ التغييرات في {name}؟"
+
+msgid "Search"
+msgstr "بحث"
+
+#, python-brace-format
+msgid "Sel: {chars} chars, {lines} lines"
+msgstr "التحديد: {chars} حرفًا، {lines} سطرًا"
+
+msgid "Select &All"
+msgstr "تحديد ال&كل"
+
+msgid "Set"
+msgstr "تعيين"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings categories"
+msgstr "فئات الإعدادات"
+
+msgid "Shortcut"
+msgstr "اختصار"
+
+msgid "Shortcut:"
+msgstr "اختصار:"
+
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+msgid "Show"
+msgstr "إظهار"
+
+msgid "Show indentation guides"
+msgstr "إظهار أدلة المسافة البادئة"
+
+msgid "Show line numbers"
+msgstr "إظهار أرقام الأسطر"
+
+msgid "Show status bar"
+msgstr "إظهار شريط الحالة"
+
+msgid "Show whitespace"
+msgstr "إظهار المسافات البيضاء"
+
+msgid "Snapshot interval (sec)"
+msgstr "فاصل اللقطات (ثانية)"
+
+msgid "Snippets, one per line as trigger equals expansion"
+msgstr "المقتطفات، واحد في كل سطر بصيغة المشغّل يساوي التوسيع"
+
+msgid "Snippets, one per line as trigger=expansion:"
+msgstr "المقتطفات، واحد في كل سطر بصيغة المشغّل=التوسيع:"
+
+msgid ""
+"Some changed settings only take effect after restarting XPad (language, auto-save timing, session restore, and crash recovery).\n"
+"\n"
+"Restart now?"
+msgstr ""
+"بعض الإعدادات التي تم تغييرها لن تُطبَّق إلا بعد إعادة تشغيل XPad (اللغة، توقيت الحفظ التلقائي، استعادة الجلسة، واستعادة ما بعد التعطل).\n"
+"\n"
+"إعادة التشغيل الآن؟"
+
+msgid "Start maximized"
+msgstr "البدء بنافذة مكبّرة"
+
+msgid "Syntax Editor"
+msgstr "محرر الصياغة"
+
+msgid "Tab width"
+msgstr "عرض علامة التبويب"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "Text editor"
+msgstr "محرر نصوص"
+
+msgid "The following unsaved documents can be recovered:"
+msgstr "يمكن استعادة المستندات التالية غير المحفوظة:"
+
+msgid "Theme"
+msgstr "السمة"
+
+msgid "This setting only takes effect after restarting XPad."
+msgstr "لن يُطبَّق هذا الإعداد إلا بعد إعادة تشغيل XPad."
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Unsaved Changes"
+msgstr "تغييرات غير محفوظة"
+
+msgid "Untitled"
+msgstr "بلا عنوان"
+
+msgid "Use tabs instead of spaces"
+msgstr "استخدام علامات التبويب بدلاً من المسافات"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "الإصدار {version}"
+
+msgid "Whole word"
+msgstr "كلمة كاملة"
+
+msgid "Window"
+msgstr "نافذة"
+
+msgid "Word &Wrap"
+msgstr "&التفاف النص"
+
+msgid "Word wrap"
+msgstr "التفاف النص"
+
+msgid "Wrap around"
+msgstr "بحث دائري"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "Yes to All"
+msgstr "نعم للكل"
+
+msgid "Zoom &Default"
+msgstr "التكبير الا&فتراضي"
+
+msgid "Zoom &In"
+msgstr "ت&كبير"
+
+msgid "Zoom &Out"
+msgstr "ت&صغير"
+
+msgid "Zoom level"
+msgstr "مستوى التكبير"
+
+#, python-brace-format
+msgid "{label} (requires restart)"
+msgstr "{label} (يتطلب إعادة التشغيل)"

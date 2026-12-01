@@ -1,0 +1,681 @@
+# XPad translation template.
+# A lightweight text editor with syntax highlighting
+# Copyright (c) 2026 XPad Team
+# License: MIT
+# Website: https://example.com/xpad
+# Publisher: XPad Team
+# Author: XPad Team
+# Support: support@example.com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: XPad 1.0.0\n"
+"Report-Msgid-Bugs-To: support@example.com\n"
+"POT-Creation-Date: 2026-08-09 18:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: XPad Team <support@example.com>\n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&About"
+msgstr "À &propos"
+
+msgid "&Close"
+msgstr "&Fermer"
+
+msgid "&Copy"
+msgstr "&Copier"
+
+msgid "&Edit"
+msgstr "&Édition"
+
+msgid "&File"
+msgstr "&Fichier"
+
+msgid "&Find"
+msgstr "&Rechercher"
+
+msgid "&Find..."
+msgstr "&Rechercher..."
+
+msgid "&Go to Line..."
+msgstr "Aller à la lig&ne..."
+
+msgid "&Hide to Tray"
+msgstr "&Masquer dans la zone de notification"
+
+msgid "&Manage Hotkeys"
+msgstr "&Gérer les raccourcis"
+
+msgid "&Minimal UI"
+msgstr "Interface &minimale"
+
+msgid "&New"
+msgstr "&Nouveau"
+
+msgid "&Open..."
+msgstr "&Ouvrir..."
+
+msgid "&Options"
+msgstr "&Options"
+
+msgid "&Paste"
+msgstr "Co&ller"
+
+msgid "&Preview Pane"
+msgstr "&Volet d'aperçu"
+
+msgid "&Redo"
+msgstr "Ré&tablir"
+
+msgid "&Reload Session"
+msgstr "Re&charger la session"
+
+msgid "&Reopen Closed Tab"
+msgstr "Rouvrir l'on&glet fermé"
+
+msgid "&Save"
+msgstr "&Enregistrer"
+
+msgid "&Settings"
+msgstr "&Paramètres"
+
+msgid "&Statusbar"
+msgstr "Barre d'é&tat"
+
+msgid "&Undo"
+msgstr "&Annuler"
+
+msgid "&View"
+msgstr "&Affichage"
+
+msgid "&Zoom"
+msgstr "&Zoom"
+
+#, python-brace-format
+msgid ""
+"'{name}' appears to have been deleted or moved from disk. Your content is "
+"still open here; saving will recreate the file at its original location."
+msgstr ""
+"« {name} » semble avoir été supprimé ou déplacé du disque. Son contenu est "
+"toujours ouvert ici ; l'enregistrement recréera le fichier à son emplacement"
+" d'origine."
+
+#, python-brace-format
+msgid "About {app}"
+msgstr "À propos de {app}"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "All files"
+msgstr "Tous les fichiers"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Auto show preview"
+msgstr "Afficher l'aperçu automatiquement"
+
+msgid "Auto&complete Profiles"
+msgstr "Profils d'auto&complétion"
+
+msgid "Auto-close brackets"
+msgstr "Fermeture automatique des crochets"
+
+msgid "Auto-detect encoding"
+msgstr "Détection automatique de l'encodage"
+
+msgid "Auto-detect file type for preview"
+msgstr "Détecter automatiquement le type de fichier pour l'aperçu"
+
+msgid "Auto-indent on Enter"
+msgstr "Indentation automatique sur Entrée"
+
+msgid "Auto-save interval (sec)"
+msgstr "Intervalle d'enregistrement automatique (s)"
+
+msgid "Auto-save mode"
+msgstr "Mode d'enregistrement automatique"
+
+msgid "Autocomplete Profiles"
+msgstr "Profils d'autocomplétion"
+
+msgid "Autocomplete profiles"
+msgstr "Profils d'autocomplétion"
+
+msgid "Autocomplete threshold (chars)"
+msgstr "Seuil d'autocomplétion (caractères)"
+
+msgid "Automatically restore unsaved changes on launch (no prompt)"
+msgstr ""
+"Restaurer automatiquement les modifications non enregistrées au démarrage "
+"(sans confirmation)"
+
+msgid "Backup directory"
+msgstr "Dossier de sauvegarde"
+
+msgid "Brace highlighting"
+msgstr "Mise en surbrillance des accolades"
+
+#, python-brace-format
+msgid "By {author}"
+msgstr "Par {author}"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Capture Shortcut"
+msgstr "Capturer un raccourci"
+
+msgid "Capture..."
+msgstr "Capturer..."
+
+msgid "Captured shortcut"
+msgstr "Raccourci capturé"
+
+#, python-brace-format
+msgid ""
+"Captured: {shortcut}\n"
+"Release the key to accept."
+msgstr ""
+"Capturé : {shortcut}\n"
+"Relâchez la touche pour valider."
+
+msgid "Case sensitive"
+msgstr "Respecter la casse"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close &All"
+msgstr "Tout &fermer"
+
+msgid "Confirm Delete"
+msgstr "Confirmer la suppression"
+
+msgid "Confirm Reset"
+msgstr "Confirmer la réinitialisation"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Cu&t"
+msgstr "Co&uper"
+
+msgid "Cut"
+msgstr "Couper"
+
+msgid "Date/time format"
+msgstr "Format de date/heure"
+
+msgid "Default case-sensitive search"
+msgstr "Recherche sensible à la casse par défaut"
+
+msgid "Default editor type"
+msgstr "Type d'éditeur par défaut"
+
+msgid "Default encoding"
+msgstr "Encodage par défaut"
+
+msgid "Default regex search"
+msgstr "Recherche par expression régulière par défaut"
+
+msgid "Default whole word search"
+msgstr "Recherche de mot entier par défaut"
+
+msgid "Default window height"
+msgstr "Hauteur de fenêtre par défaut"
+
+msgid "Default window width"
+msgstr "Largeur de fenêtre par défaut"
+
+msgid "Default wrap-around search"
+msgstr "Recherche circulaire par défaut"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+#, python-brace-format
+msgid "Delete profile '{name}'?"
+msgstr "Supprimer le profil « {name} » ?"
+
+msgid "Detect external file changes"
+msgstr "Détecter les modifications externes du fichier"
+
+msgid "Discard All"
+msgstr "Tout ignorer"
+
+msgid "Discard Selected"
+msgstr "Ignorer la sélection"
+
+msgid "E&xit"
+msgstr "&Quitter"
+
+msgid "Edit"
+msgstr "Édition"
+
+msgid "Edit Shortcut"
+msgstr "Modifier le raccourci"
+
+msgid "Editor"
+msgstr "Éditeur"
+
+msgid "Enable autocomplete"
+msgstr "Activer l'autocomplétion"
+
+msgid "Enable backups"
+msgstr "Activer les sauvegardes"
+
+msgid "Enable call tips"
+msgstr "Activer les info-bulles de fonction"
+
+msgid "Enable code folding"
+msgstr "Activer le repliement du code"
+
+msgid "Exit"
+msgstr "Quitter"
+
+msgid "File"
+msgstr "Fichier"
+
+#, python-brace-format
+msgid "File '{name}' has been modified externally. Reload?"
+msgstr "Le fichier « {name} » a été modifié en externe. Le recharger ?"
+
+msgid "File Changed"
+msgstr "Fichier modifié"
+
+msgid "File Deleted"
+msgstr "Fichier supprimé"
+
+msgid "File extensions (comma-separated):"
+msgstr "Extensions de fichier (séparées par des virgules) :"
+
+msgid "File extensions, comma-separated"
+msgstr "Extensions de fichier, séparées par des virgules"
+
+#, python-brace-format
+msgid "File is very large ({size:.1f} MB). Opening may be slow."
+msgstr ""
+"Le fichier est très volumineux ({size:.1f} Mo). L'ouverture peut être lente."
+
+msgid "Find"
+msgstr "Rechercher"
+
+msgid "Find &Next"
+msgstr "Rechercher le &suivant"
+
+msgid "Find &Previous"
+msgstr "Rechercher le &précédent"
+
+msgid "Find Next"
+msgstr "Rechercher le suivant"
+
+msgid "Find Previous"
+msgstr "Rechercher le précédent"
+
+msgid "Find and &Replace..."
+msgstr "Rechercher et remplac&er..."
+
+msgid "Find and Replace"
+msgstr "Rechercher et remplacer"
+
+msgid "Find:"
+msgstr "Rechercher :"
+
+msgid "Fold marker style"
+msgstr "Style des marqueurs de repli"
+
+msgid "Font family"
+msgstr "Police de caractères"
+
+msgid "Font size"
+msgstr "Taille de police"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Go To"
+msgstr "Aller à"
+
+msgid "Go to &Preview/Editor"
+msgstr "Aller à l'&aperçu/éditeur"
+
+msgid "Go to Line"
+msgstr "Aller à la ligne"
+
+msgid "Hide to tray on close"
+msgstr "Masquer dans la zone de notification à la fermeture"
+
+msgid "Highlight current line"
+msgstr "Surligner la ligne actuelle"
+
+msgid "Insert &Time/Date"
+msgstr "Insérer la &date/heure"
+
+msgid "Invalid Input"
+msgstr "Entrée non valide"
+
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "Keyboard shortcut categories and actions"
+msgstr "Catégories et actions des raccourcis clavier"
+
+msgid "Keywords (comma-separated):"
+msgstr "Mots-clés (séparés par des virgules) :"
+
+msgid "Keywords, comma-separated"
+msgstr "Mots-clés, séparés par des virgules"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Large File"
+msgstr "Fichier volumineux"
+
+msgid "Lazy load threshold (bytes)"
+msgstr "Seuil de chargement différé (octets)"
+
+#, python-brace-format
+msgid "License: {license}"
+msgstr "Licence : {license}"
+
+#, python-brace-format
+msgid "Line number (1-{count}):"
+msgstr "Numéro de ligne (1-{count}) :"
+
+#, python-brace-format
+msgid "Line number, 1 to {count}"
+msgstr "Numéro de ligne, de 1 à {count}"
+
+#, python-brace-format
+msgid "Lines: {count}"
+msgstr "Lignes : {count}"
+
+#, python-brace-format
+msgid "Ln {line}, Col {col}"
+msgstr "Ln {line}, Col {col}"
+
+msgid "Long line column"
+msgstr "Colonne de ligne longue"
+
+msgid "Long line indicator"
+msgstr "Indicateur de ligne longue"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Minimal UI (distraction-free)"
+msgstr "Interface minimale (sans distraction)"
+
+msgid "Name:"
+msgstr "Nom :"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "New File"
+msgstr "Nouveau fichier"
+
+msgid "No"
+msgstr "Non"
+
+#, python-brace-format
+msgid "No settings for category: {category}"
+msgstr "Aucun paramètre pour la catégorie : {category}"
+
+msgid "No to All"
+msgstr "Non à tout"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open File"
+msgstr "Ouvrir un fichier"
+
+msgid "Open documents"
+msgstr "Documents ouverts"
+
+msgid "Open previous files on launch"
+msgstr "Ouvrir les fichiers précédents au démarrage"
+
+msgid "Paste"
+msgstr "Coller"
+
+msgid "Please enter a valid line number"
+msgstr "Veuillez saisir un numéro de ligne valide"
+
+msgid "Press the desired key combination, then release it..."
+msgstr "Appuyez sur la combinaison de touches souhaitée, puis relâchez-la..."
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Preview is unavailable: WebView2 could not be initialized."
+msgstr "L'aperçu n'est pas disponible : WebView2 n'a pas pu être initialisé."
+
+msgid "Preview position"
+msgstr "Position de l'aperçu"
+
+msgid "Preview unavailable"
+msgstr "Aperçu indisponible"
+
+msgid "Preview width ratio"
+msgstr "Proportion de largeur de l'aperçu"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Nom du profil"
+
+msgid "Profiles:"
+msgstr "Profils :"
+
+msgid "Recover Unsaved Changes"
+msgstr "Récupérer les modifications non enregistrées"
+
+msgid "Recoverable documents"
+msgstr "Documents récupérables"
+
+msgid "Redo"
+msgstr "Rétablir"
+
+msgid "Regex"
+msgstr "Expression régulière"
+
+msgid "Replace"
+msgstr "Remplacer"
+
+msgid "Replace All"
+msgstr "Tout remplacer"
+
+msgid "Replace:"
+msgstr "Remplacer :"
+
+#, python-brace-format
+msgid "Replaced {count} occurrences"
+msgstr "{count} occurrences remplacées"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Reset all settings to defaults?"
+msgstr "Réinitialiser tous les paramètres par défaut ?"
+
+msgid "Reset all shortcuts to defaults?"
+msgstr "Réinitialiser tous les raccourcis par défaut ?"
+
+msgid "Restart Required"
+msgstr "Redémarrage requis"
+
+msgid "Restore Selected"
+msgstr "Restaurer la sélection"
+
+msgid "Restore last session on startup"
+msgstr "Restaurer la dernière session au démarrage"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save &As..."
+msgstr "Enregistrer &sous..."
+
+msgid "Save A&ll"
+msgstr "Tout en&registrer"
+
+msgid "Save File"
+msgstr "Enregistrer le fichier"
+
+#, python-brace-format
+msgid "Save changes to {name}?"
+msgstr "Enregistrer les modifications apportées à {name} ?"
+
+msgid "Search"
+msgstr "Rechercher"
+
+#, python-brace-format
+msgid "Sel: {chars} chars, {lines} lines"
+msgstr "Sél. : {chars} car., {lines} lignes"
+
+msgid "Select &All"
+msgstr "Tout &sélectionner"
+
+msgid "Set"
+msgstr "Définir"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Settings categories"
+msgstr "Catégories de paramètres"
+
+msgid "Shortcut"
+msgstr "Raccourci"
+
+msgid "Shortcut:"
+msgstr "Raccourci :"
+
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Show indentation guides"
+msgstr "Afficher les guides d'indentation"
+
+msgid "Show line numbers"
+msgstr "Afficher les numéros de ligne"
+
+msgid "Show status bar"
+msgstr "Afficher la barre d'état"
+
+msgid "Show whitespace"
+msgstr "Afficher les espaces"
+
+msgid "Snapshot interval (sec)"
+msgstr "Intervalle des instantanés (s)"
+
+msgid "Snippets, one per line as trigger equals expansion"
+msgstr "Extraits de code, un par ligne, au format déclencheur égale expansion"
+
+msgid "Snippets, one per line as trigger=expansion:"
+msgstr "Extraits de code, un par ligne, au format déclencheur=expansion :"
+
+msgid ""
+"Some changed settings only take effect after restarting XPad (language, auto-save timing, session restore, and crash recovery).\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Certains paramètres modifiés ne prendront effet qu'après le redémarrage de XPad (langue, délai d'enregistrement automatique, restauration de session et récupération après incident).\n"
+"\n"
+"Redémarrer maintenant ?"
+
+msgid "Start maximized"
+msgstr "Démarrer maximisé"
+
+msgid "Syntax Editor"
+msgstr "Éditeur de syntaxe"
+
+msgid "Tab width"
+msgstr "Largeur de tabulation"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Text editor"
+msgstr "Éditeur de texte"
+
+msgid "The following unsaved documents can be recovered:"
+msgstr "Les documents non enregistrés suivants peuvent être récupérés :"
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "This setting only takes effect after restarting XPad."
+msgstr "Ce paramètre ne prend effet qu'après le redémarrage de XPad."
+
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Unsaved Changes"
+msgstr "Modifications non enregistrées"
+
+msgid "Untitled"
+msgstr "Sans titre"
+
+msgid "Use tabs instead of spaces"
+msgstr "Utiliser des tabulations au lieu d'espaces"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Version {version}"
+
+msgid "Whole word"
+msgstr "Mot entier"
+
+msgid "Window"
+msgstr "Fenêtre"
+
+msgid "Word &Wrap"
+msgstr "&Retour à la ligne"
+
+msgid "Word wrap"
+msgstr "Retour à la ligne automatique"
+
+msgid "Wrap around"
+msgstr "Recherche circulaire"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "Yes to All"
+msgstr "Oui à tout"
+
+msgid "Zoom &Default"
+msgstr "Zoom par &défaut"
+
+msgid "Zoom &In"
+msgstr "Zoom a&vant"
+
+msgid "Zoom &Out"
+msgstr "Zoom a&rrière"
+
+msgid "Zoom level"
+msgstr "Niveau de zoom"
+
+#, python-brace-format
+msgid "{label} (requires restart)"
+msgstr "{label} (nécessite un redémarrage)"

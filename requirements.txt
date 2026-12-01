@@ -1,0 +1,13 @@
+wxPython==4.3.1
+dataclasses-json==0.6.7
+justhtml==3.11.0
+Markdown==3.10.3
+charset-normalizer==3.4.9
+
+cryptography==43.0.3
+requests==2.32.3
+
+# Build and release tooling
+invoke==2.2.0
+polib==1.2.0
+nuitka==4.1.3

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="XPad" Language="1033" Version="$(var.ProductVersion)"
+           Manufacturer="XPad Team" UpgradeCode="6a2dc4cc-039e-4dee-8daa-8d69e7226919">
+
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser"
+             Description="XPad - A lightweight text editor with syntax highlighting"
+             Comments="A lightweight, fast text editor." />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of XPad is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- WixUI_InstallDir includes the License Agreement dialog automatically -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.InstallerDir)\License.rtf" />
+
+    <!-- Optional: uncomment to add branding bitmaps
+    <WixVariable Id="WixUIBannerBmp" Value="installer\windows\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="installer\windows\dialog.bmp" /> -->
+
+    <Property Id="INSTALLFOLDER">
+      <RegistrySearch Id="ApplicationFolderRegistry" Root="HKCU"
+                      Key="Software\XPad Team\XPad" Name="InstallDir" Type="raw" />
+    </Property>
+
+    <Feature Id="ProductFeature" Title="XPad" Level="1"
+             Description="Main application files">
+      <ComponentGroupRef Id="HarvestedFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="ProgramMenuFolder" />
+      <ComponentRef Id="FileAssociations" />
+    </Feature>
+
+    <Feature Id="DesktopShortcutFeature" Title="Desktop Shortcut" Level="1"
+             Description="Create a shortcut on the desktop">
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <Icon Id="XPad.exe" SourceFile="$(var.SourceDir)\XPad.exe" />
+    <Property Id="ARPPRODUCTICON" Value="XPad.exe" />
+
+    <Property Id="ARPHELPLINK"    Value="https://github.com/still-standing88/xpad" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/still-standing88/xpad" />
+    <Property Id="ARPNOREPAIR"    Value="1" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="XPad" />
+      </Directory>
+
+      <!-- Uncomment for system-wide install (requires elevation):
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="XPad" />
+      </Directory> -->
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="XPad" />
+      </Directory>
+
+      <Directory Id="DesktopFolder" Name="Desktop" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="9e5c0c70-17b5-4f6e-b496-7aef501b5d38">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="XPad"
+                  Description="XPad - Text Editor"
+                  Target="[INSTALLFOLDER]XPad.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="XPad.exe" />
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\XPad Team\XPad"
+                       Name="installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="f14a0e1b-28a0-40ca-b67e-225ac4414710">
+        <Shortcut Id="DesktopApplicationShortcut"
+                  Name="XPad"
+                  Description="XPad - Text Editor"
+                  Target="[INSTALLFOLDER]XPad.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="XPad.exe" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\XPad Team\XPad"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="FileAssociations" Guid="d9db2436-a67f-4449-b786-1660a9a38f6c">
+
+        <!-- XPad opens/saves plain text and Markdown files (see gui/main_window.py's
+             file-dialog wildcards: All files, Markdown (*.md), Text (*.txt)). -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\.txt\OpenWithProgids" Name="XPad.txt" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\.md\OpenWithProgids"  Name="XPad.md"  Value="" Type="string" />
+
+        <!-- ProgID for the .txt open command -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\XPad.txt"
+                       Value="XPad Text Document" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\XPad.txt\shell\open\command"
+                       Value="&quot;[INSTALLFOLDER]XPad.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <!-- ProgID for the .md open command -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\XPad.md"
+                       Value="XPad Markdown Document" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\XPad.md\shell\open\command"
+                       Value="&quot;[INSTALLFOLDER]XPad.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <RegistryValue Root="HKCU"
+                       Key="Software\XPad Team\XPad"
+                       Name="FileAssociations"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="ProgramMenuFolder" Guid="c0c2b4e7-e84a-4a50-962e-9c516895fb33">
+        <RemoveFolder Id="ProgramMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\XPad Team\XPad"
+                       Name="InstallDir"
+                       Type="string"
+                       Value="[INSTALLFOLDER]"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+</Wix>
