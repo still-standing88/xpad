@@ -190,10 +190,12 @@ jobs:
             tag_args=(--verify-tag)
           else
             tag_args=(--target "$GITHUB_SHA")
-            tagged_commit="$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha 2>/dev/null || true)"
-            if [[ -n "$tagged_commit" && "$tagged_commit" != "$GITHUB_SHA" ]]; then
-              echo "$tag points to a different commit." >&2
-              exit 1
+            if gh api --silent "repos/$GH_REPO/git/ref/tags/$tag" 2>/dev/null; then
+              tagged_commit="$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$tag" --jq .sha)"
+              if [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
+                echo "$tag points to a different commit." >&2
+                exit 1
+              fi
             fi
           fi
           if draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)"; then
