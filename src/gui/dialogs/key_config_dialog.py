@@ -15,6 +15,8 @@ class KeyConfigDialog(wx.Dialog):
         self._on_apply = on_apply
         self._current = None
         self._capturing = False
+        self._updating_list = False
+        self._visible_actions = []
         self._categories = {
             "file": _("File"), "edit": _("Edit"), "view": _("View"), "options": _("Options"),
             "session": _("Session"), "extra": _("Transform Text"), "help": _("Help"),
@@ -93,28 +95,45 @@ class KeyConfigDialog(wx.Dialog):
         self._draft["_disabled"] = sorted(disabled)
 
     def _refresh(self, selected=None):
-        self._list.Freeze()
-        self._list.DeleteAllItems()
-        self._visible_actions = []
         query = self._search.GetValue().strip().casefold()
         registered = set()
+        rows = []
         for action, label in self._actions.items():
             text, enabled = self._read(action)
             category = self._categories[action[0]]
             state = self._binding_state(text, enabled, registered)
-            if query not in f"{label} {category} {text}".casefold():
-                continue
-            index = self._list.InsertItem(self._list.GetItemCount(), label)
-            self._list.SetItem(index, 1, category)
-            self._list.SetItem(index, 2, text or _("Unassigned"))
-            self._list.SetItem(index, 3, state)
-            self._visible_actions.append(action)
-        self._select(selected if selected in self._visible_actions else next(iter(self._visible_actions), None))
-        if self._current:
-            index = self._visible_actions.index(self._current)
-            self._list.Select(index)
-            self._list.EnsureVisible(index)
-        self._list.Thaw()
+            if query in f"{label} {category} {text}".casefold():
+                rows.append((action, label, category, text or _("Unassigned"), state))
+
+        visible = [row[0] for row in rows]
+        rebuild = visible != self._visible_actions
+        current = selected if selected in visible else next(iter(visible), None)
+        self._updating_list = True
+        self._list.Freeze()
+        try:
+            if rebuild:
+                self._list.DeleteAllItems()
+            for index, (_action, label, category, text, state) in enumerate(rows):
+                if rebuild:
+                    self._list.InsertItem(index, label)
+                    self._list.SetItem(index, 1, category)
+                self._list.SetItem(index, 2, text)
+                self._list.SetItem(index, 3, state)
+            self._visible_actions = visible
+            self._select(current)
+            if current is not None:
+                index = visible.index(current)
+                if self._list.GetFirstSelected() != index:
+                    self._focus_row(index)
+                if rebuild:
+                    self._list.EnsureVisible(index)
+        finally:
+            self._list.Thaw()
+            self._updating_list = False
+
+    def _focus_row(self, index):
+        state = wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED
+        self._list.SetItemState(index, state, state)
 
     @staticmethod
     def _binding_state(text, enabled, registered):
@@ -147,16 +166,26 @@ class KeyConfigDialog(wx.Dialog):
 
     def _on_select(self, event):
         index = event.GetIndex()
-        if not 0 <= index < len(self._visible_actions):
+        if self._updating_list or not 0 <= index < len(self._visible_actions):
+            return
+        if index != self._list.GetFirstSelected():
             return
         action = self._visible_actions[index]
         if action == self._current:
             return
+        previous = self._current
+        old_binding = self._read(previous) if previous is not None else None
         if not self._commit_field():
-            self._list.Select(self._visible_actions.index(self._current))
+            self._updating_list = True
+            try:
+                self._focus_row(self._visible_actions.index(previous))
+            finally:
+                self._updating_list = False
             return
-        self._select(action)
-        self._refresh(action)
+        if previous is not None and self._read(previous) != old_binding:
+            self._refresh(action)
+        else:
+            self._select(action)
 
     def _on_list_key(self, event):
         if self._current and event.GetKeyCode() == wx.WXK_DELETE:

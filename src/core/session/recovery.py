@@ -1,7 +1,4 @@
-import time
-from typing import Optional, List
 from core.session.cache import Cache
-from core.util.functions import read_file_with_encoding
 
 
 class Recovery:
@@ -15,13 +12,13 @@ class Recovery:
 
     def __init__(self):
         self._cache = Cache.get_instance()
-        self._recovered = set()
+        self._resolved = set()
 
     def get_recoverable_docs(self):
         snapshots = self._cache.get_all_snapshots()
         recoverable = []
         for snap in snapshots:
-            if snap["doc_path"] not in self._recovered:
+            if snap["doc_path"] not in self._resolved:
                 recoverable.append({
                     "doc_path": snap["doc_path"],
                     "timestamp": snap["timestamp"],
@@ -30,13 +27,11 @@ class Recovery:
 
     def recover(self, doc_path):
         content = self._cache.load_snapshot(doc_path)
-        if content is not None:
-            self._recovered.add(doc_path)
+        self._resolved.add(doc_path)
         return content
 
-    def mark_recovered(self, doc_path):
-        self._recovered.add(doc_path)
-
-    def has_recovery_data(self):
-        snapshots = self._cache.get_all_snapshots()
-        return len(snapshots) > 0
+    def discard(self, doc_path):
+        if not self._cache.discard_snapshot(doc_path):
+            return False
+        self._resolved.add(doc_path)
+        return True

@@ -1,6 +1,6 @@
 APP_NAME = "XPad"
 APP_DESCRIPTION = "A lightweight, accessible text editor for plain text, Markdown, and source files."
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.0.0"
 APP_PUBLISHER = "Joybytes"
 APP_AUTHOR = "Still Standing"
 APP_LICENSE = "GPL-3.0-or-later"

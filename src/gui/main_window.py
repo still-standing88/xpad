@@ -8,7 +8,7 @@ from core.text_tools import count_words, transform_lines
 from core.constance.key_dict import DEFAULT_KEY_DICT
 from core.models.document import Document
 from core.models.session import Session
-from core.session import SessionHandler, Cache, Recovery
+from core.session import SessionHandler, Recovery
 from core.util.functions import read_file_with_encoding, write_file_atomic, detect_encoding, insert_time_date
 from core.constance.syntax_templates import MARKDOWN_EXTENSIONS
 from gui.shell.menu_bar import MenuBar, ID_NEW, ID_OPEN, ID_SAVE, ID_SAVE_AS, ID_SAVE_ALL, ID_CLOSE, ID_CLOSE_ALL, ID_REOPEN, ID_HIDE, ID_EXIT, ID_UNDO, ID_REDO, ID_CUT, ID_COPY, ID_PASTE, ID_SELECT_ALL, ID_GO_TO, ID_FIND, ID_FIND_NEXT, ID_FIND_PREV, ID_FIND_REPLACE, ID_INSERT_DATETIME, ID_ZOOM_IN, ID_ZOOM_OUT, ID_ZOOM_DEFAULT, ID_TOGGLE_WORDWRAP, ID_TOGGLE_STATUSBAR, ID_TOGGLE_PREVIEW, ID_TOGGLE_MINIMAL, ID_NAV_PREVIEW, ID_NAV_PREVIEW_PREV, ID_SETTINGS, ID_HOTKEY_CONFIG, ID_PROFILES, ID_ABOUT, ID_RELOAD_SESSION
@@ -139,19 +139,19 @@ class MainWindow(wx.Frame):
 
     def _check_recovery(self):
         recovery = Recovery.get_instance()
-        if not recovery.has_recovery_data():
+        docs = recovery.get_recoverable_docs()
+        if not docs:
             return
         if self._settings.get("general", "silent_recovery", False):
-            for doc in recovery.get_recoverable_docs():
+            for doc in docs:
                 content = recovery.recover(doc["doc_path"])
                 if content is not None:
                     self._open_recovered(doc["doc_path"], content)
             return
-        dlg = RecoveryDialog(self)
-        if dlg.ShowModal() == wx.ID_OK:
+        with RecoveryDialog(self, recovery, docs) as dlg:
+            dlg.ShowModal()
             for path, content in dlg.restored:
                 self._open_recovered(path, content)
-        dlg.Destroy()
 
     def _open_recovered(self, path, content):
         real_path = path if path and os.path.isfile(path) else ""
@@ -160,16 +160,12 @@ class MainWindow(wx.Frame):
                 panel = self._tab_control.get_tab_panel(i)
                 if isinstance(panel, DocumentPanel) and panel.get_document().file_path == real_path:
                     self._tab_control.set_current_index(i)
-                    panel.set_text(content)
-                    if panel.get_editor():
-                        panel.get_editor().set_modified(True)
+                    panel.restore_draft(path, content)
                     self._update_title()
                     return
         doc = Document(file_path=real_path, is_new=not real_path, editor_type=self._settings.get("general", "default_editor", "basic"))
         panel = DocumentPanel(self._tab_control, doc)
-        panel.set_text(content)
-        if panel.get_editor():
-            panel.get_editor().set_modified(True)
+        panel.restore_draft(path, content)
         name = os.path.basename(real_path) if real_path else _("Untitled")
         self._tab_control.add_tab(panel, name)
         self._update_title()
@@ -379,6 +375,8 @@ class MainWindow(wx.Frame):
                 self._save_file()
                 if panel.is_modified():
                     return False
+        if isinstance(panel, DocumentPanel):
+            panel.discard_draft()
         return True
 
     def _confirm_close_tabs_batch(self, indices):
@@ -419,6 +417,10 @@ class MainWindow(wx.Frame):
                     return False
             elif result == ID_NO_TO_ALL:
                 no_to_all = True
+        for i in indices:
+            panel = self._tab_control.get_tab_panel(i)
+            if isinstance(panel, DocumentPanel):
+                panel.discard_draft()
         return True
 
     def _on_tab_closed_by_notebook(self, index):
@@ -785,14 +787,10 @@ class MainWindow(wx.Frame):
                     panel.save_file()
 
     def _on_snapshot(self, event):
-        cache = Cache.get_instance()
         for i in range(self._tab_control.get_tab_count()):
             panel = self._tab_control.get_tab_panel(i)
-            if isinstance(panel, DocumentPanel):
-                doc = panel.get_document()
-                content = panel.get_text()
-                path = doc.file_path or f"untitled_{i}"
-                cache.save_snapshot(path, content)
+            if isinstance(panel, DocumentPanel) and panel.is_modified():
+                panel.snapshot_draft()
 
     def _hide_to_tray(self):
         self.Hide()

@@ -11,7 +11,8 @@ if __name__ == "__main__":
     parser.add_argument("executable", type=Path)
     parser.add_argument("version")
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xpad-smoke-") as directory:
+    # WebView2 may briefly hold files after the Windows app has exited.
+    with TemporaryDirectory(prefix="xpad-smoke-", ignore_cleanup_errors=os.name == "nt") as directory:
         home = Path(directory)
         result = home / "smoke.json"
         completed = subprocess.run([str(args.executable.resolve()), "--self-test", str(result)],

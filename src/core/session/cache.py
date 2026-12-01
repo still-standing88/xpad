@@ -51,16 +51,17 @@ class Cache:
         h = self._doc_to_hash(doc_path)
         sp = self._snapshot_path(h)
         mp = self._meta_path(h)
-        if sp.exists():
-            try:
-                sp.unlink()
-            except OSError:
-                pass
-        if mp.exists():
-            try:
-                mp.unlink()
-            except OSError:
-                pass
+        metadata_removed = False
+        try:
+            mp.unlink(missing_ok=True)
+            metadata_removed = True
+        except OSError:
+            pass
+        try:
+            sp.unlink(missing_ok=True)
+        except OSError:
+            return metadata_removed
+        return True
 
     def clear_cache(self):
         for f in self._cache_dir.iterdir():

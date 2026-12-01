@@ -1,7 +1,10 @@
 import os
+from uuid import uuid4
+
 import wx
 from core.models.document import Document
 from core.config.settings import Settings
+from core.session.cache import Cache
 from gui.widgets.editor import BasicEditor, SyntaxEditor
 
 
@@ -12,6 +15,7 @@ class DocumentPanel(wx.Panel):
         self._editor = None
         self._settings = Settings.get_instance()
         self._last_mod_time = 0
+        self._draft_key = None
         self._create_editor()
         self._layout()
 
@@ -111,7 +115,6 @@ class DocumentPanel(wx.Panel):
 
     def save_file(self, file_path=None, encoding=None):
         from core.util.functions import write_file_atomic, create_backup
-        from core.session.cache import Cache
         if file_path is None:
             file_path = self._doc.file_path
         if not file_path:
@@ -122,7 +125,9 @@ class DocumentPanel(wx.Panel):
             create_backup(file_path, self._settings.get("file", "backup_directory", ""))
         content = self._editor.get_text() if self._editor else ""
         write_file_atomic(file_path, content, encoding)
-        Cache.get_instance().discard_snapshot(file_path)
+        if self._draft_key != file_path:
+            Cache.get_instance().discard_snapshot(file_path)
+        self.discard_draft()
         self._doc.file_path = file_path
         self._doc.encoding = encoding
         self._doc.modified = False
@@ -132,6 +137,20 @@ class DocumentPanel(wx.Panel):
         if self._editor:
             self._editor.set_modified(False)
         return True
+
+    def restore_draft(self, draft_key, content):
+        self._draft_key = draft_key
+        self._editor.set_text(content)
+        self._editor.set_modified(True)
+
+    def snapshot_draft(self):
+        if not self._draft_key:
+            self._draft_key = self._doc.file_path or f"untitled_{uuid4().hex}"
+        Cache.get_instance().save_snapshot(self._draft_key, self.get_text())
+
+    def discard_draft(self):
+        if self._draft_key and Cache.get_instance().discard_snapshot(self._draft_key):
+            self._draft_key = None
 
     def is_modified(self):
         return self._editor.is_modified() if self._editor else False
