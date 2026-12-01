@@ -32,7 +32,7 @@ python -m invoke translate-compile
 python src/app.py
 ```
 
-On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate`. On Ubuntu 24.04 x64, install `libgtk-3-0t64` and `libwebkit2gtk-4.1-0`, then add `--find-links https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-24.04/` to the pip command for the native wxGTK wheel.
+On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate`. On Ubuntu 24.04 x64, install `libgtk-3-0t64`, `libwebkit2gtk-4.1-0`, and `libsdl2-2.0-0`, then add `--find-links https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-24.04/` to the pip command for the native wxGTK wheel.
 
 Run the tests with `python -m unittest discover -s tests` after setting `PYTHONPATH` to `src`.
 
