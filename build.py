@@ -33,8 +33,9 @@ def compile(c, target_platform=None, app_name=APP_NAME, version=APP_VERSION, com
     subprocess.run([sys.executable, str(ROOT / "scripts" / "translate_compile.py")], cwd=ROOT, check=True)
 
     name = f"{app_name}.exe" if host == "windows" else app_name
+    mode = "app-dist" if host == "darwin" else "standalone"
     args = [
-        sys.executable, "-m", "nuitka", "--mode=standalone", "--lto=no",
+        sys.executable, "-m", "nuitka", f"--mode={mode}", "--lto=no",
         "--include-package=core", "--include-package=gui",
         f"--include-data-dir={ROOT / 'lang'}=lang",
         "--noinclude-data-files=lang/**/*.po", "--noinclude-data-files=lang/*.pot",
@@ -49,7 +50,7 @@ def compile(c, target_platform=None, app_name=APP_NAME, version=APP_VERSION, com
     if host == "windows":
         args.extend(["--windows-console-mode=disable", f"--windows-icon-from-ico={ICON_PATH}"])
     elif host == "darwin":
-        args.extend(["--macos-create-app-bundle", f"--macos-app-name={app_name}",
+        args.extend([f"--macos-app-name={app_name}",
                      f"--macos-signed-app-name={APP_BUNDLE_ID}", f"--macos-app-version={version}"])
     if compiler:
         args.append(f"--{compiler}")
