@@ -32,6 +32,17 @@ if ($properties.ProductName -ne "XPad" -or $properties.Manufacturer -ne "Joybyte
 if ($env:APP_VERSION -and ($properties.ProductVersion -ne $env:APP_VERSION)) {
     throw "The MSI version does not match the workflow version."
 }
+$directories = @{}
+foreach ($row in (Read-MsiRows 'SELECT `Directory`, `Directory_Parent`, `DefaultDir` FROM `Directory`' 3)) {
+    $directories[$row[0]] = @{ Parent = $row[1]; Name = ($row[2] -split '\|')[-1] }
+}
+if ($directories.INSTALLFOLDER.Parent -ne 'JoybytesFolder' -or
+    $directories.INSTALLFOLDER.Name -cne 'XPad' -or
+    $directories.JoybytesFolder.Parent -ne 'AppDataFolder' -or
+    $directories.JoybytesFolder.Name -cne 'Joybytes' -or
+    $directories.AppDataFolder.Parent -ne 'TARGETDIR') {
+    throw 'The MSI must default to %APPDATA%\Joybytes\XPad.'
+}
 $license = $null
 foreach ($row in (Read-MsiRows 'SELECT `Dialog_`, `Control`, `Text` FROM `Control`' 3)) {
     if ($row[0] -eq 'LicenseAgreementDlg' -and $row[1] -eq 'LicenseText') {
@@ -41,4 +52,4 @@ foreach ($row in (Read-MsiRows 'SELECT `Dialog_`, `Control`, `Text` FROM `Contro
 if ($license -notmatch 'GNU GENERAL PUBLIC LICENSE' -or $license -notmatch 'support@joybytes.dev') {
     throw "The installer is missing the XPad GPL license or its support details."
 }
-Write-Host "Verified XPad $($properties.ProductVersion) MSI, Joybytes publisher, per-user scope, and GPL license."
+Write-Host "Verified XPad $($properties.ProductVersion) MSI, Joybytes publisher, per-user scope, %APPDATA%\Joybytes\XPad install folder, and GPL license."

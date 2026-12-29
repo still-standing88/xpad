@@ -123,7 +123,7 @@ jobs:
       - name: Package native release
         run: python scripts/package_release.py package --output artifacts
 
-      - name: Verify MSI metadata and license
+      - name: Verify MSI metadata, install folder, and license
         if: matrix.target.platform == 'windows'
         shell: powershell
         env:
